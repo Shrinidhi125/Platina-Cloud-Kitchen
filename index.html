@@ -1,0 +1,375 @@
+<!-- saved from url=(0175)file:///C:/Users/User/AppData/Local/Packages/5319275A.WhatsAppDesktop_cv1g1gvanyjgm/LocalState/sessions/69F76EB885571F9CBB8B92F4AA2F465A781F949C/transfers/2026-27/platina.html -->
+<html>
+  <head>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
+    <link href="https://fonts.googleapis.com/" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="script.js"></script>
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ===================== LANDING ===================== -->
+      <div id="view-landing">
+        <div class="land-nav reveal">
+          <div class="brand">PLAT<span>I</span>NA</div>
+          <div class="land-nav-actions">
+            <button class="btn btn-ghost" onclick="openAuth('login')">
+              Log in
+            </button>
+            <button class="btn btn-ember" onclick="openAuth('register')">
+              Sign up
+            </button>
+          </div>
+        </div>
+        <div class="land-hero">
+          <div class="land-hero-copy">
+            <div class="eyebrow reveal reveal-1">
+              Cloud Kitchen · No Dining Room, All Kitchen
+            </div>
+            <h1 class="reveal reveal-2">
+              Real food.<br />No <em>restaurant</em>.<br />Just the kitchen.
+            </h1>
+            <p class="reveal reveal-3">
+              Platina runs delivery-only kitchens across the city. Order
+              straight from the pass — every dish tracked from ticket to
+              doorstep.
+            </p>
+            <div class="land-hero-actions reveal reveal-3">
+              <button class="btn btn-ember" onclick="openAuth('register')">
+                Get started
+              </button>
+              <button class="btn btn-line" onclick="openAuth('login')">
+                I have an account
+              </button>
+            </div>
+          </div>
+          <div class="land-visual reveal reveal-4">
+            <div class="eyebrow" style="margin-bottom: 12px">
+              Live ticket preview
+            </div>
+            <div class="ticket-mock">
+              <div class="head">
+                <span>#PL-2291</span><span>TABLE: DELIVERY</span>
+              </div>
+              <div class="row">
+                <span>1× Chettinad Pepper Bowl</span><span>₹289</span>
+              </div>
+              <div class="row">
+                <span>1× Cold Brew Tiramisu</span><span>₹169</span>
+              </div>
+              <div class="stage">
+                <div class="dot on"></div>
+                <span class="stage-label on">Preparing</span>
+                <div class="dot"></div>
+                <span class="stage-label">Out for delivery</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="strip reveal reveal-4">
+          <div class="stat"><b>12 min</b>avg. kitchen time</div>
+          <div class="stat"><b>40+</b>dishes rotating weekly</div>
+          <div class="stat"><b>Live</b>ticket-level tracking</div>
+        </div>
+      </div>
+      <!-- ===================== AUTH MODAL ===================== -->
+      <div class="modal-backdrop hidden" id="authModal">
+        <div class="modal modal-wrap">
+          <button class="modal-close" onclick="closeAuth()">✕</button>
+          <div class="tabs">
+            <button class="tab" id="tabLogin" onclick="switchAuthTab('login')">
+              Log in
+            </button>
+            <button
+              class="tab"
+              id="tabRegister"
+              onclick="switchAuthTab('register')"
+            >
+              Register
+            </button>
+          </div>
+          <div id="loginForm">
+            <h2>Welcome back</h2>
+            <div class="sub">Log in to keep tracking your kitchen tickets.</div>
+            <div class="field">
+              <label>Email or phone</label
+              ><input
+                id="loginEmail"
+                placeholder="you@example.com"
+                type="text"
+              />
+            </div>
+            <div class="field">
+              <label>Password</label
+              ><input id="loginPass" placeholder="••••••••" type="password" />
+            </div>
+            <div class="form-err" id="loginErr"></div>
+            <button class="btn btn-ember" onclick="doLogin()">Log in</button>
+          </div>
+          <div class="hidden" id="registerForm">
+            <h2>Create account</h2>
+            <div class="sub">Takes about a minute.</div>
+            <div class="field">
+              <label>Full name</label
+              ><input id="regName" placeholder="Jordan Lee" type="text" />
+            </div>
+            <div class="field">
+              <label>Email or phone</label
+              ><input id="regEmail" placeholder="you@example.com" type="text" />
+            </div>
+            <div class="field">
+              <label>Password</label
+              ><input
+                id="regPass"
+                placeholder="Min. 6 characters"
+                type="password"
+              />
+            </div>
+            <div class="form-err" id="regErr"></div>
+            <button class="btn btn-ember" onclick="doRegister()">
+              Create account
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- ===================== MAIN APP ===================== -->
+      <div class="hidden" id="view-app">
+        <div class="topbar">
+          <div class="brand" style="font-size: 17px">
+            PLAT<span style="color: var(--gold); font-style: italic">I</span>NA
+          </div>
+          <div class="tabbar">
+            <button id="navMenu" onclick="setPage('menu')">Menu</button>
+            <button id="navCart" onclick="setPage('cart')">
+              Cart<span class="badge hidden" id="cartBadge">0</span>
+            </button>
+            <button id="navOrders" onclick="setPage('orders')">
+              Order tracking
+            </button>
+            <button id="navProfile" onclick="setPage('profile')">
+              Profile
+            </button>
+          </div>
+          <div class="userchip">
+            <div class="avatar" id="avatarLetter">P</div>
+            <span class="name" id="userNameChip">—</span>
+            <button class="out" onclick="doLogout()">Log out</button>
+          </div>
+        </div>
+        <!-- MENU PAGE -->
+        <div class="page" id="page-menu">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 8px">
+                The Pass · Today's Selection
+              </div>
+              <h1>Today's kitchen</h1>
+            </div>
+          </div>
+          <div class="filters">
+            <select id="fCategory" onchange="renderFood()">
+              <option value="all">All categories</option>
+              <option value="Bowls">Bowls</option>
+              <option value="Starters">Starters</option>
+              <option value="Curries">Curries</option>
+              <option value="Desserts">Desserts</option>
+              <option value="Drinks">Drinks</option>
+            </select>
+            <select id="fCuisine" onchange="renderFood()">
+              <option value="all">All cuisines</option>
+              <option value="South Indian">South Indian</option>
+              <option value="North Indian">North Indian</option>
+              <option value="Italian">Italian</option>
+              <option value="Asian">Asian</option>
+              <option value="Continental">Continental</option>
+            </select>
+            <div class="chip-toggle">
+              <button id="fVeg" onclick="toggleDiet('veg')">Veg</button>
+              <button id="fNonveg" onclick="toggleDiet('nonveg')">
+                Non-veg
+              </button>
+            </div>
+            <select class="sort-select" id="fSort" onchange="renderFood()">
+              <option value="default">Sort: recommended</option>
+              <option value="priceAsc">Price: low to high</option>
+              <option value="priceDesc">Price: high to low</option>
+              <option value="rating">Rating: high to low</option>
+            </select>
+          </div>
+          <div class="grid" id="foodGrid"></div>
+        </div>
+        <!-- CART PAGE -->
+        <div class="page hidden" id="page-cart">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 8px">
+                Check the ticket
+              </div>
+              <h1>Your cart</h1>
+            </div>
+          </div>
+          <div class="empty hidden" id="cartEmpty">
+            <div class="big">🧺</div>
+            <div>Your cart is empty. Add something from the kitchen.</div>
+            <button
+              class="btn btn-ember"
+              onclick="setPage('menu')"
+              style="margin-top: 16px"
+            >
+              Browse menu
+            </button>
+          </div>
+          <div class="cart-layout hidden" id="cartFull">
+            <div class="cart-list" id="cartList"></div>
+            <div class="cart-summary">
+              <div class="eyebrow" style="margin-bottom: 12px">
+                Order summary
+              </div>
+              <div class="sum-row">
+                <span>Subtotal</span><span id="sumSubtotal">₹0</span>
+              </div>
+              <div class="sum-row">
+                <span>Delivery fee</span><span id="sumDelivery">₹0</span>
+              </div>
+              <div class="sum-row">
+                <span>Taxes (5%)</span><span id="sumTax">₹0</span>
+              </div>
+              <div class="sum-row total">
+                <span>Total</span><span id="sumTotal">₹0</span>
+              </div>
+              <button
+                class="btn btn-ember"
+                onclick="setPage('checkout')"
+                style="width: 100%; margin-top: 16px"
+              >
+                Proceed to payment
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- CHECKOUT / PAYMENT PAGE -->
+        <div class="page hidden" id="page-checkout">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 8px">
+                Settle the bill
+              </div>
+              <h1>Payment</h1>
+            </div>
+          </div>
+          <div style="max-width: 480px">
+            <div class="eyebrow">Choose payment method</div>
+            <div class="pay-methods" id="payMethods">
+              <label class="pay-opt" data-val="upi"
+                ><input
+                  name="pay"
+                  onchange="selectPay('upi')"
+                  type="radio"
+                  value="upi"
+                />
+                UPI</label
+              >
+              <label class="pay-opt" data-val="card"
+                ><input
+                  name="pay"
+                  onchange="selectPay('card')"
+                  type="radio"
+                  value="card"
+                />
+                Credit / debit card</label
+              >
+              <label class="pay-opt" data-val="wallet"
+                ><input
+                  name="pay"
+                  onchange="selectPay('wallet')"
+                  type="radio"
+                  value="wallet"
+                />
+                Platina wallet</label
+              >
+              <label class="pay-opt" data-val="cod"
+                ><input
+                  name="pay"
+                  onchange="selectPay('cod')"
+                  type="radio"
+                  value="cod"
+                />
+                Cash on delivery</label
+              >
+            </div>
+            <div
+              class="cart-summary"
+              style="position: static; margin-top: 20px"
+            >
+              <div class="sum-row total">
+                <span>Amount payable</span><span id="checkoutTotal">₹0</span>
+              </div>
+            </div>
+            <button
+              class="btn btn-ember"
+              disabled=""
+              id="placeOrderBtn"
+              onclick="placeOrder()"
+              style="width: 100%; margin-top: 18px"
+            >
+              Place order
+            </button>
+          </div>
+        </div>
+        <!-- ORDER TRACKING PAGE -->
+        <div class="page hidden" id="page-orders">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 8px">
+                From pass to doorstep
+              </div>
+              <h1>Order tracking</h1>
+            </div>
+          </div>
+          <div class="empty hidden" id="ordersEmpty">
+            <div class="big">📦</div>
+            <div>
+              No orders yet. Once you check out, tickets show up here live.
+            </div>
+          </div>
+          <div id="ordersList"></div>
+        </div>
+        <!-- PROFILE PAGE -->
+        <div class="page hidden" id="page-profile">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 8px">Your table</div>
+              <h1>Profile</h1>
+            </div>
+          </div>
+          <div class="profile-card">
+            <div class="profile-row">
+              <span class="k">Name</span><span id="profName">—</span>
+            </div>
+            <div class="profile-row">
+              <span class="k">Email / phone</span><span id="profEmail">—</span>
+            </div>
+            <div class="profile-row">
+              <span class="k">Orders placed</span><span id="profOrders">0</span>
+            </div>
+            <button
+              class="btn btn-line"
+              onclick="doLogout()"
+              style="width: 100%; margin-top: 20px"
+            >
+              Log out
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
